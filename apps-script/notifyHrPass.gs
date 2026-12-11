@@ -43,17 +43,21 @@ function notifyHrPass(data) {
     }
 
     var fullName = (data.firstName || '') + ' ' + (data.lastName || '');
-    var subject = '[Candidate Checker] ผู้สมัครผ่าน AI Prescreen — ' + fullName + ' (' + (data.position || '-') + ')';
+    // data.mode === 'cv' = โหมดปิด AI: Agency อัปโหลด CV แล้ว ให้ HR ตรวจ CV เอง
+    var isCvMode = data.mode === 'cv';
+    var subject = isCvMode
+      ? '[Candidate Checker] มีผู้สมัครใหม่รอ HR ตรวจ CV — ' + fullName + ' (' + (data.position || '-') + ')'
+      : '[Candidate Checker] ผู้สมัครผ่าน AI Prescreen — ' + fullName + ' (' + (data.position || '-') + ')';
     var body =
       greeting + '\n\n' +
-      'มีผู้สมัครใหม่ผ่านการคัดกรองเบื้องต้น (AI Prescreen) แล้ว รายละเอียดดังนี้\n\n' +
+      (isCvMode ? 'มีผู้สมัครใหม่ที่ผ่านการเช็คซ้ำและ Agency อัปโหลด CV แล้ว กรุณาตรวจ CV รายละเอียดดังนี้\n\n' : 'มีผู้สมัครใหม่ผ่านการคัดกรองเบื้องต้น (AI Prescreen) แล้ว รายละเอียดดังนี้\n\n') +
       'ชื่อ-นามสกุล: ' + fullName + '\n' +
       'ตำแหน่ง: ' + (data.position || '-') + '\n' +
       'สาขา: ' + (data.location || '-') + '\n' +
       'เบอร์โทร: ' + (data.tel || '-') + '\n' +
       'Email: ' + (data.email || '-') + '\n' +
       'Agency: ' + (data.agency || '-') + '\n' +
-      'ผล AI: ' + (data.aiDetail || '-') + '\n' +
+      (isCvMode ? '' : 'ผล AI: ' + (data.aiDetail || '-') + '\n') +
       (data.resumeLink ? 'Resume: ' + data.resumeLink + '\n' : '') +
       '\n--- ลิงก์สำหรับ HR (ไม่ต้อง Login) ---\n' +
       'ลงเวลานัดหมายสัมภาษณ์:\n' +

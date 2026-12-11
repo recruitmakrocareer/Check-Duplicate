@@ -197,6 +197,10 @@
         const ARCHIVE_CUTOFF = 1796922000000;
         // HR login ด้วยอีเมลอย่างเดียว: เก็บเป็น SHA-256 ของอีเมล -> รหัสสาขาที่ดูแล (ไม่เก็บอีเมลจริงใน repo)
         const HR_STORE_MAP = {"e2c45e4c6b019ddb75a2c0cd3be0c7f319cfddaae4d0b6b948e4635ca27cf108":[1,111],"fdac79ef5c9103aa9d370bffa0941b3c6a2609078d2ec8f95b5e88a8514509cc":[2,42],"67e5a742466770cd0510a23b5163525ae4d8df8b6bbe1eb57683bc114de907a1":[3,133,143],"f1c281fbf781322c47400461b4a1e763415a0fe9757b8f25125ebfe61e9b613e":[4],"2ca35514600660dfb5cd0e0a173c062bf5cbcd59704c866ecf17a5ad252d342a":[5,165],"e4c9e34e697b3a4cd1152edc901bb55ed35414c940e04c12f33fdc214df1087e":[6,156],"c9ae858f4ef237c6bcf0d18c07cf146aac89e3b2ef2b4fcb5cbe4f1f67098d01":[7,17,57],"96594273d26fab404260f010b396be1cf4c320d87e34d6968685ded81496ff40":[8,18,108],"b37efd9fddbe88410ec3657c5943cf637929e88855d3c33d6d10c43e8f48825b":[9],"a8944f12b3c780db1a000170f5c37514f13fea075ef09228c99c0d316435cfc8":[10],"ab7d5399c5681f32c39f9a4bbfa052a6458aa53f74dbc6d9f78b22dd1291a489":[11],"1401b82bd5e2c4a6d22ec0f32d460b596084b2c0e8b341445ce6eaf99f01a756":[12],"f2c1f8661f49ead2376b91e52e5ccdbdc99b15fc741f24b4a78c89921053ce45":[13],"b60e5a512a4e4cab76168709c81296fb20eba7913cae4b93b6ad4dfdeba1b8a9":[14],"e467bbac09b2b7af3ac8ae0169bebdaa14cca98229b2e9a71e858cbc134eb33f":[15],"f8a12309684de7c5377d5627b547732a0ba1be9dc962032939f2f5475a8ac44f":[16],"b8c87f5a0dccd0877c8b9871265207dda742ee2054cd094462dc31384a495887":[19],"a3c60d2f542a4648cbd7fcee6c12946dbab4ebebb3e13dc6bbe74aa7a936df03":[20],"506d1a9b18c662b6f5576fe93796114e7825a35f7c2b4448b99c4aef5dc97890":[21],"4d9bae18f9c17dad326c256b5584a5232e4e8304748212cd6dfb91ce35df266f":[22],"6ffa9a5784d3b0afcb61eab90fffbdbb18e1e2ee1cc63320fb04c1c60c99f8b5":[23],"0532a9fd65cf4dc8ee1b2d7493904351344c98c32109a6b246b811c54af2c57f":[24],"ad698dd8e4db2b6be2078aa5b592b6d22872f83675834e9d6ac1beb5d9a2211d":[25],"92a92da154fcc957385ca96f1c5762071afe059a035dc7eea750da108ea0ae5f":[26],"9cc6e91a5e5646b9b09ae7d373fca2b105679ed6f6f8baa112aeee1601bd4851":[27],"8792eb60e77a514fa5fd7b20e6a4e820bcb1d111179076bef30640e4d5c62d7a":[28],"b2b402408559cd67e910f24e7f2f2e845f3f35b405bc58d33ab463d5fc37e19a":[29],"ee9a2f239030a2eb119a086ca7595f34965a8f91fcde0510f8f6f30139254ff7":[30],"646278c84ab3cfbfcb7fe567ae706b44d6b9dea8ae7683292d3b4968cd8a4141":[31],"071e0edec298ee8e9bf6b613bfaec54a69cf55839b7c20bc513bace8b2ee225e":[32],"38b9310fba6e0a19011821702b33b104493493207dcc8f01ee8f7fb51cb8d6b8":[33],"2f6eee5383bcc7c7c028b6817b9e30c08b9612b3f9e858cfc8d2880660493405":[34],"c00017a8b022a69c86b59e8243881f6df3f3ba1244fc1456ef1633b1378746f3":[35],"3418406d6f0b54bfc0b80915e6bcb57bfec24e01cb190b3e2d0d7f639cb9fe61":[36],"65f80cc31a66a6676b22abbe5df47c5438cdd04e2159757f9ebb19d44f8732de":[37],"cea5c0e7e331b7a5cb918d039320246f306a2682d607d73903be4c4931b6a0d1":[38],"fb29c07304b415fbd3066a676cfee39f58a3448117a2562d9470091fc16faed5":[39],"6a299c4c5e68c3e36ff2c0a6b7a67b427a6aadf98c3ce388c8d1919501c1849b":[40],"1589689a5810804d335f6a2ce71d6cb98d3a0df4fa123f2f1f210066611b5746":[41],"52dd2e25ac84ae9028f347c7ca1a32fb5ad86091e54e4687645d711f882066aa":[43],"e79f80c26833a6358b33886cc49f2a1ee2e90d1fcb25fbde4dcf1cf149d006e9":[44],"ef8252b7aad0874d3ed9108d4dab07799829324e297ba8109ab79747b2587e16":[45],"511935211eda7f84bf9aebfdb4a2ffc7e52b49405bd4d6767579a3ec817ecdd4":[46],"9f89b8d162fe026d9deef2b30759b138fb20646f7d74cc0c7f068026ba4fb785":[47],"add1e2754bf113910b6c10fcd196a6c8e9d9c02cf7f8f0dde262530e5b2b2940":[48],"15c3a6b9f6b35dab1e97acf97769bf340427cb1b8809d067c741e56096ca054b":[49],"732c855a93b674fab3212e953adc88fbd4a1c66280ac70f0e57c6e78f046b050":[50],"8ec592a35e8c8b0148bb982818f4491d8a9ee520c4d4a653633893f74ba7dc22":[51],"ed54e0997264f3c646c27c61bea05314b87862c59ab46ea763ab89bf89d7693c":[52],"0bd7779b17c9405098d7c094839329bbbeed3de5b92e8b74c6a248e823615eb4":[53],"66264dcec81c63cc7e9b655776837a304a629f305d4655e8230e87937922bfac":[54],"13d5c9b4f1e6a87017a79f334e32995f934222ff862b010bc2f2a5a5c7c82200":[55],"fd6d586b2179d1469ef0b63ee12979e8b118546f8e997bb9890f72a466a722eb":[56],"34650b67808846d84d6827e4ede0d0e8b6eab02ba3e7828325dce5447dc77247":[58],"bf4cb3c76d62adeaf738fd66b1b775f120767445e2291abca813b72129a8520f":[59],"08161807a8e4cdbb1cd4dac73da2d59f2f9119e70ddc96dc2cd2de37a29284e3":[60],"fc9772fbb2c6f1cbc4482c0672091eb3a20472c50974175d4fb590eace4e023a":[61],"f1427eeda6a3b3f8d326ec5a9af0ef95f4d21275d74d6422c3e282739d2abe10":[62],"b887afb73463fc5d62eada7240950226ad3033a675a7c84d192cc1450d834487":[63],"2cce001742d4d6a4211af582bc06ac107169e4336388dde72b99e77f63b9cc56":[64],"532da9906b4ec761aa5f6c48868beab30a1946ad4db4e25c7ddfe308f0b8188c":[65],"2cbb52e224402334267ec54c460e85005672f626969cca7d39ba1e0e3ff4db73":[66],"e0d1bca2a469063e703d8dee4d1c77697e25f95e8f0d414942cbbc69e1f1352a":[67],"232e0e23451087ebe4789d0db1279c6194faa704b373acd3b0825458fd979afb":[68],"92fd7fe596b2436992345b12dfef83eb8a563cc7ad53e271ae03c0d6d2ab36d7":[69],"8254f16a2611a9d35221dec3a36f5c5ff1d4a07d205e669a90ae3a095e772455":[70],"0faf551e104841a2002452c338907cc32ad3a89443999b2300c9aee5c4180c47":[71],"e6b9812b56fffa913ed6f4aa308fadacaa9a901a017b1625fe6b40f9e59a5ccc":[72],"7fe354b61dc4163bb4d93a51021b5be887bf5a818f0860a52befc52e2d7783d1":[73],"a948548c80736a828ee2c30e2ebdb340a955798a4a2a215502d3e8f8d9ab920c":[74],"fc9dce21047c4c01c3113b4605d4e10fc0fe0cdf3b8c931d867045ffe43e3f01":[75],"2e4301082aa05051ef1c734dc1caea60d8c2d882e32ca58d5529836d44202d1d":[76],"7d5483aef596c2206785ef861d596afb89cb84df2e3da0fb7d5f0eabfe319c06":[77],"f0c154d92150c4246a758535ba304d8063e820c816d1d86d3e826f6d5515c250":[78],"f91788d66d4a677a6655ab0fc6ec835112272228cdaa5a690f313b7145f68733":[79],"cf273b295b0d9fc22438f983eb7c357469dc4ded6cfb92bde215797411eea3e2":[80],"45e2c9c343ea10706e7f49422a989247686b6e97214ba94f9d100926eaccc63a":[81],"06c9124f22abeec04006eb87491f519d7efbe753fe5611abbc540d3d9a3041f3":[82],"b7070bce6c9bdb4bbbc827fa5e6dea61285ad03a4ea6d4ef60c7794aa46b00ed":[83],"a7dbb394b27320df82f7e59dd0b45e8b43ef51e2bdd69148cdddc87c813d13b0":[84],"52e4e3d2229901da2df1b11a790b9b56baa4bd40c8479b968e898689f2d9619b":[85],"759875c6cacee6a2049e350230bc6c26c45ee111074599ccf8de9e69e16d162c":[86],"9742aa7be6bbe20466b7dd23617d5ea5c82b3bbca0eb72505f44b3922cf4c875":[87],"b7bd9feb9197147e8ce90c72bc03faa4487549d2b4698180bc642863bb56fdc0":[89],"471e20ab5b7a3296f7024517fa3ffd298fb4547c5dd8ad6001aee82c7a6047d2":[96],"dbdc3692dd786f8547ba2cc69dc78abaa85cff1535fa8c7ff375a723115f22b8":[100],"4c2e989e6f1aec143e645bbfdb5929969f0644fa06f1cd765f287c5afaf3c5a0":[101],"c53e6dd6263ba0cecd6c7d7557c81ffb8780ea06234731f131bad6752540300e":[102],"bef9926af820128ba2d7d73cd66344a476e27c359aa8162fcaf34846ada0dcd2":[103],"bfe6775e7211da1d7795b4c1691d35b7ed3bae61de5c0b33f39071177c11f7bb":[104],"50edfd1e8e49d51cff88da06f590896a2a12fed03108f389e2f40b4f78729b2d":[105],"b9b4d024d4f7e10c53497998a402d3efaa77bff45b9a60d413ca02688bad9361":[106],"df2418a71b943560fa294f4522e682c4a0dedcd9ab24e1d76e7bf51d54e89773":[107],"a4b68cef7d14988565b710bc11d64f8b1c00acd3bb6ee0399ab85d98a869ca79":[109],"4b4fad27f218f68f9c1ae8e3b67a6ff556fa06212cf5b99d49f2ff07ee4b1f43":[110],"8099f0cd5e15dfea4eedb1904376550f62a23cb665f5e6372e61178c1bbac49b":[113],"37f68a16ec0019ff8ea02080560a4ef8ff92a3796bbf8f7aa7029b205fd16bf2":[114],"c81dabce43acc66345041fbfc73e5aadae5f17407ceb8775a074166c5c170ef7":[115],"4d576121ee9bbf399bcbea46001913352c1efceb2f33b8818d173f18c779d903":[116],"6262e72a6a41ccd5cc392dbee003eb7e2fd940feb2bea5029f604250c5c5b197":[117],"b1f0d61dade088b0776427eb46a0b8368408242f556e9514aa63cf72bb244184":[118],"98d968258a8a526ed9098361e1fce27fd9408bb779105f1ea6e97752a62bfbe3":[119],"df7420388bb9a310265f1630d032f8c7ab7fd2142636c200ecfba6132d10e5a8":[120],"2a960dfec6848c075f4e04b9465d32630a50a89a7901b328d249e20d1831b626":[121],"32de09fd4ac96808d34bf5da7099c0625725a0e466a7f1b1d05622ab0e54fc0d":[122],"07b5133dcf50a1fcf4d7c13e681f01d762abf4cb1eb0f9d47de72aa63bb1dae5":[123],"394b15ffd143f37d70ed8b0ea867b7a97d71de706e9bb3dff38220583fac99db":[124],"4d190db948c0349c04511541dd504d00950c4285b860671094a71f0095570e56":[125],"8abcafc1816a841490eb9601d919a3bd1042770b0589180fbfaa9b647614c9fb":[126],"bc417971e77cd5908b93f87f0295f95617c92b77028ccbd37cc310c16b8f66d7":[127],"d147aee732594427d6d5e941bdd8b776ead89c7c79e0bdc913fbb924632295b7":[128],"01b1281afa127b4adaf8d36777096a00b27731e708a5cc35e29e87114282a0d3":[129],"cc7f6c0fdca2dad40cf0a26f802824ccc26b50c1454d8aa926397d3927769de0":[130],"e26acad3430739fbb462fb0fcffd83542295d0d96135f70dd8ce08ef96693d68":[131],"c639095b0541fd5ab28f4e1fa52ff66d8b1ddffa27730b95d22c5364f51310d8":[132],"8ff4823bea2e6526a47edc7460d4036c7d0a08ed5883eaf6e0531c2f36830ab0":[134],"7ed0473c1509944cdf6e0435e76d1f24307357431cb6e3345de874d611b9905c":[135],"f1057122c7bdd0187aab46ab05c6691c151c825e1b6648a45617cfe7655cbc75":[136],"20f88dd357c34250417b043bc3c444e97884fa2cea5faf4fc6f240ed59630563":[137],"3bb9d9ee5ec29ae5f272ecefebcafb621934a9a0d717966751faccb937fe6d73":[138],"c784080a1a22be2696db51d7c8ae93a8e1cf3339fdd6024d6a3c312435b49b3a":[139],"309213bdd55f4f68bab72c61be13993e1c6b3a735432ef971dc6ae207cfb41fd":[140],"e487c8a8ccddad4dad52a20188a50cf27e3634e4758c8f994971459d84916d21":[141],"b4e1e8808b2d4f36f7e7b87769110ac65b1c381fbbb5e9d769f3c6cbafb923b9":[142],"a33377ea920036e85b1af020b33753154589dea6738d0b00325d4030bb632381":[144],"d2a96568f625c677ab1a4ac53dc255ecc37bb83851ff2814d4930d2e6830a88f":[145],"1785d01cdfece1d2bbd511723e55e29531a27203e0ac3abc47d1ea2bf9c0698c":[146],"b1a2dcebe647012f6dd051db1bfa0766462d94ca95226b5eb6d2bee189e34da8":[147],"36afa245687626321ffe502af97f8befe19a06c9916c1c7ccc266a07bfb613be":[148],"268693ff8e53c828fb9e1698f34bf70f81a39baec8af9f88a8576a1ba4343122":[149],"50babdfd24f5f6d0b40d744e3e6a7f7ae6d166648a5adf8615183bd3a62c86e3":[150],"ce5e034e5dcf653ab5a10c3668f33ca1ce77ae63382b20023e363f593d095251":[151],"6867f5d1a2f9db330d5928d4b5a87698b8ccc2fd18792fa49648d72589cc8ec6":[152],"c6c4f91f1ba0b3b4bfd4a408aea6340f73cf695166a1382d97724d3734888cae":[153],"7bcb16d9d68fb8ca9667e15c521654d82aecb0c0939126936bb7387c388b0e6b":[154],"9fb04e572ec787259e3b5a67cf9da6cf5e6e18a175b9f288bfe9f42eb00f34bc":[155],"dc2067402df1d2088f138d33f010befe9e4c0a53423b7997121b5a368c4b6814":[157],"069648aad58ea6daf156aaac091adf3bb0956a97073da37ff58e634b50578033":[158],"92d2a9f9ad2446cc1bb6185c8db3cf69172ad843af0bf51374608d8f2290fd29":[159],"3da398f1716012727a8c620d097f8d0c25e9dcfcb23ca9c649ca324937fee402":[160],"887b21e6c98788a87847064544e420b3a8fdc9a06e4ec86b07d6d8c3af74b0b3":[161],"9161b6aff56ed0e0a83945451e44b260b9f8f9149e425a63a19fc799a8de57c1":[162],"9ea8e4ef8e9682c3f345f937ab3fb159baddfd52f017dc410f3c6bec865b171d":[163],"90592d68c3e13eb44cf4af7ba25e6a599d9a46516d7063a15fd2a84379bbb4f7":[164],"b10ebc1422895d3b9804fda1fd96c2a5182820a13cd9e96ddb4cfc7cc8ce48a9":[166],"ce87e19ae09d01c62db12d7b8e4857911cbb230f8fb44089a160770f5660f956":[167],"4c8b3a9bd6e56f7dcd05ccddc1cda60ded92f0087e16cb1802274868b9d65e6c":[168],"529d63eede4935043c0a4d4bfc2b1e349bf1f4e766b6a9f69249ad0ea86557b7":[169],"b9fd40c6b8573c13661def8976fb6ab099a26fc2d918a12a4cf03dfa2436f05a":[170],"685d128039e6d3a344e54e1604ed9bca506615d0bef773a3c6830c512ff15817":[171],"284b439bc5fb843d8ff3e31ad77705a7496b49922597c311b4d6a5dea4eba8a4":[172],"417346643f38fa4d204e82d24de5ecd573403ec3aa4ec63ef17585ae70bdb5fc":[175],"b568d95a839e728472ee581195cb906428a5a360cba5b2303256eb36c347b6cd":[301],"48bc6861aa14e349f8f122079561d8c4b55feb0dbf48cff8a80ff7b7679d905b":[303],"03906bf2dc4fa5c9f7646f74ab8c1c53ae38e89c03e392d92372b8ce9115788a":[350],"57dab471f12ad885563dd138c53677c96dac87bf65388f45035e5fe725280aaa":[351],"5ed24b8b02230269bae672e24e4e672cf673ae0bebbdd3bdcafdda3432434f6d":[352]};
+        // โหมด AI Prescreen: ปิดไว้ก่อน — ระบบเช็คแค่ซ้ำ/ไม่ซ้ำ แล้วให้ HR ตรวจ CV เอง (เปลี่ยนเป็น true เพื่อเปิดกลับ)
+        const AI_PRESCREEN_ENABLED = false;
+        // ผู้สมัครที่ "ผ่านด่านแรก" แล้วส่งต่อ HR: โหมด AI = AI ให้ผ่าน, โหมดปิด AI = No Dup และ Agency อัปโหลด CV แล้ว
+        const isCvPassed = (c) => AI_PRESCREEN_ENABLED ? c.aiSummary === 'ผ่าน' : (c.prescreenStatus === 'No Dup' && !!c.resumeLink);
         const sha256Hex = async (str) => {
             const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
             return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -561,7 +565,7 @@
                         if (!hrStores.includes(storeCode)) return false;
                     } else if (currentUserAgency !== 'Admin' && item.agency !== currentUserAgency) return false;
                     if (currentUserAgency !== 'Admin' && (item.createdAt || 0) < ARCHIVE_CUTOFF) return false;
-                    if (currentUserAgency === 'HR' && item.aiSummary !== 'ผ่าน') return false;
+                    if (currentUserAgency === 'HR' && !isCvPassed(item)) return false;
                     const fullName = normalize((item.firstName || '') + (item.lastName || '') + (item.name || ''));
                     const matchName = fullName.includes(normalize(filters.name));
                     const matchSubDate = !filters.subDate || item.submissionDate === filters.subDate;
@@ -581,10 +585,10 @@
 
             // นับจำนวนวันตั้งแต่ AI Prescreen ผ่าน → วันนัดสัมภาษณ์ (ถ้ายังไม่นัด นับถึงวันนี้)
             const prescreenToInterview = (item) => {
-                if (item.aiSummary !== 'ผ่าน') return null;
+                if (!isCvPassed(item)) return null;
                 // วันเริ่ม: ใช้ aiPassedAt ก่อน, ถ้าไม่มี (ข้อมูลเก่า) fallback เป็น submissionDate แล้ว createdAt
                 let start = null;
-                if (item.aiPassedAt) start = new Date(item.aiPassedAt);
+                if (item.aiPassedAt || item.cvUploadedAt) start = new Date(item.aiPassedAt || item.cvUploadedAt);
                 else if (item.submissionDate) start = new Date(item.submissionDate + 'T00:00:00');
                 else if (item.createdAt) start = new Date(item.createdAt);
                 if (!start || isNaN(start)) return null;
@@ -594,7 +598,7 @@
                 const d0 = new Date(start.getFullYear(), start.getMonth(), start.getDate());
                 const d1 = new Date(end.getFullYear(), end.getMonth(), end.getDate());
                 const days = Math.round((d1 - d0) / 86400000);
-                return { days, scheduled, estimated: !item.aiPassedAt };
+                return { days, scheduled, estimated: !(item.aiPassedAt || item.cvUploadedAt) };
             };
 
             // คำนวณ Performance (เฉพาะ Admin) — กรองตามช่วงวันที่ส่งได้ จัดกลุ่มได้ทั้ง Agency และ ตำแหน่งงาน
@@ -692,7 +696,7 @@
                     if (externalDataDb.some(d => (inputEmail && d.email === inputEmail) || (inputNameNormalized && inputNameNormalized === d.name))) reasons.push('ซ้ำในฐานข้อมูลเดิม');
 
                     const status = reasons.length > 0 ? 'Dup' : 'No Dup';
-                    return { ...item, status, dupReason: reasons.join(', ') };
+                    return { ...item, status };
                 });
                 setDraftList(updated); setIsChecked(true);
             };
@@ -713,6 +717,7 @@
                         position: candidate.position || '',
                         agency: candidate.agency || '',
                         aiDetail: aiDetail || '',
+                        mode: AI_PRESCREEN_ENABLED ? 'ai' : 'cv',
                         resumeLink: resumeLink || ''
                     })
                 }).catch(err => console.warn('notifyHrPass failed:', err));
@@ -733,10 +738,10 @@
                         const res = await response.json();
                         
                         if (res.status === "success") {
-                            let aiData = { summary: 'รอผล', detail: '' };
+                            let aiData = { summary: AI_PRESCREEN_ENABLED ? 'รอผล' : '', detail: '' };
 
                             const apiKey = openaiApiKey ? openaiApiKey.trim() : '';
-                            const ENABLE_AI = apiKey.startsWith('sk-');
+                            const ENABLE_AI = AI_PRESCREEN_ENABLED && apiKey.startsWith('sk-');
 
                             if (ENABLE_AI) {
                                 try {
@@ -784,11 +789,15 @@
                                 aiScore: null,
                                 aiSummary: aiData.summary,
                                 aiDetail: aiData.detail,
+                                ...(!AI_PRESCREEN_ENABLED && !(targetCandidate && targetCandidate.cvUploadedAt) ? { cvUploadedAt: Date.now() } : {}),
                                 // บันทึกวันที่ AI Prescreen ผ่าน (ครั้งแรกที่ผ่านเท่านั้น) เพื่อใช้นับจำนวนวันถึงวันนัดสัมภาษณ์
                                 ...(aiData.summary === 'ผ่าน' && !(targetCandidate && targetCandidate.aiPassedAt) ? { aiPassedAt: Date.now() } : {})
                             });
 
-                            if (aiData.summary === 'ผ่าน' && targetCandidate) {
+                            const shouldNotifyHr = AI_PRESCREEN_ENABLED
+                                ? aiData.summary === 'ผ่าน'
+                                : (targetCandidate && targetCandidate.prescreenStatus === 'No Dup' && !targetCandidate.resumeLink);
+                            if (shouldNotifyHr && targetCandidate) {
                                 notifyHrPrescreenPass(targetCandidate, aiData.detail, res.url, targetId);
                             }
 
@@ -807,7 +816,7 @@
                 try {
                     const prevCandidate = cloudCandidates.find(c => c.id === id);
                     let finalInterviewStatus = editFormData.interviewStatus || '';
-                    if (editFormData.aiSummary !== 'ผ่าน' || !editFormData.interviewDate) {
+                    if (!isCvPassed(editFormData) || !editFormData.interviewDate) {
                         finalInterviewStatus = '';
                     } else if (!finalInterviewStatus) {
                         finalInterviewStatus = 'รอผล';
@@ -846,7 +855,7 @@
                         ...aiPassedAtUpdate
                     });
                     // กรณี Admin แก้ผล AI Prescreen เป็น "ผ่าน" ด้วยตนเอง ก็แจ้ง HR สาขาเช่นกัน
-                    if (editFormData.aiSummary === 'ผ่าน' && prevCandidate && prevCandidate.aiSummary !== 'ผ่าน') {
+                    if (AI_PRESCREEN_ENABLED && editFormData.aiSummary === 'ผ่าน' && prevCandidate && prevCandidate.aiSummary !== 'ผ่าน') {
                         notifyHrPrescreenPass({ ...prevCandidate, ...editFormData }, editFormData.aiDetail, prevCandidate.resumeLink, id);
                     }
                     setEditingId(null);
@@ -988,7 +997,7 @@
                     "เวลาสัมภาษณ์": item.interviewTime || '',
                     "รูปแบบสัมภาษณ์": item.interviewMode || '',
                     "Link/สถานที่สัมภาษณ์": item.interviewMode === 'Online' ? (item.interviewLink || '') : (item.interviewMode === 'Onsite' ? (item.interviewPlace || '') : ''),
-                    "ผลสัมภาษณ์": (item.aiSummary === 'ผ่าน' && item.interviewDate) ? (item.interviewStatus || 'รอผล') : '',
+                    "ผลสัมภาษณ์": (isCvPassed(item) && item.interviewDate) ? (item.interviewStatus || 'รอผล') : '',
                     "หมายเหตุสัมภาษณ์": item.interviewComment || '',
                     "ยืนยันสัมภาษณ์": item.interviewDate ? (item.confirmStatus || '') : '',
                     "หมายเหตุยืนยัน": (item.confirmStatus === 'อื่นๆ') ? (item.confirmComment || '') : '',
@@ -2282,7 +2291,7 @@
                                 const colCount = isPosView ? 8 : 7;
                                 const summaryCards = [
                                     { label: 'ผู้สมัครทั้งหมด', value: totals.total, sub: 'Total Submitted', icon: 'users', color: 'indigo' },
-                                    { label: 'ผ่าน AI Prescreen', value: totals.aiPass, sub: `${pct(totals.aiPass, totals.total)}% ของทั้งหมด`, icon: 'sparkles', color: 'sky' },
+                                    ...(AI_PRESCREEN_ENABLED ? [{ label: 'ผ่าน AI Prescreen', value: totals.aiPass, sub: `${pct(totals.aiPass, totals.total)}% ของทั้งหมด`, icon: 'sparkles', color: 'sky'  }] : []),
                                     { label: 'นัดสัมภาษณ์', value: totals.scheduled, sub: `${pct(totals.scheduled, totals.total)}% ของทั้งหมด`, icon: 'calendar-check', color: 'violet' },
                                     { label: 'สัมภาษณ์ผ่าน', value: totals.intPass, sub: `${pct(totals.intPass, totals.total)}% Conversion`, icon: 'trophy', color: 'emerald' },
                                 ];
@@ -2395,7 +2404,7 @@
                                 );
                             })()}
 
-                            <div className="compact-filter-bar" style={{ gridTemplateColumns: currentUserAgency === 'Admin' ? 'repeat(9, 1fr) auto' : 'repeat(8, 1fr) auto' }}>
+                            <div className="compact-filter-bar" style={{ gridTemplateColumns: currentUserAgency === 'Admin' ? `repeat(${AI_PRESCREEN_ENABLED ? 9 : 8}, 1fr) auto` : `repeat(${AI_PRESCREEN_ENABLED ? 8 : 7}, 1fr) auto` }}>
                                 <div className="filter-item"><label className="modern-label">วันที่ส่ง</label><input type="date" value={filters.subDate} onChange={e => setFilters({...filters, subDate: e.target.value})} className="modern-input py-2 px-3 text-xs" /></div>
                                 
                                 {currentUserAgency === 'Admin' && (
@@ -2406,7 +2415,7 @@
                                 <div className="filter-item"><label className="modern-label">สถานะ</label><select value={filters.status} onChange={e => setFilters({...filters, status: e.target.value})} className="modern-input py-2 px-3 text-xs"><option value="">ทั้งหมด</option><option value="Wait Prescreen">Wait Prescreen</option><option value="No Dup">No Dup</option><option value="Dup">Dup</option></select></div>
                                 <div className="filter-item"><label className="modern-label">ตำแหน่ง</label><MultiSelectDropdown options={positions} selected={filters.pos} onChange={vals => setFilters({...filters, pos: vals})} /></div>
                                 
-                                <div className="filter-item"><label className="modern-label">PRESCREEN</label><select value={filters.preScreen} onChange={e => setFilters({...filters, preScreen: e.target.value})} className="modern-input py-2 px-3 text-xs"><option value="">ทั้งหมด</option><option value="รอผล">รอผล</option><option value="ผ่าน">ผ่าน</option><option value="ไม่ผ่าน">ไม่ผ่าน</option></select></div>
+                                {AI_PRESCREEN_ENABLED && (<div className="filter-item"><label className="modern-label">PRESCREEN</label><select value={filters.preScreen} onChange={e => setFilters({...filters, preScreen: e.target.value})} className="modern-input py-2 px-3 text-xs"><option value="">ทั้งหมด</option><option value="รอผล">รอผล</option><option value="ผ่าน">ผ่าน</option><option value="ไม่ผ่าน">ไม่ผ่าน</option></select></div>)}
                                 
                                 <div className="filter-item"><label className="modern-label">วันสัมภาษณ์</label><input type="date" value={filters.intDate} onChange={e => setFilters({...filters, intDate: e.target.value})} className="modern-input py-2 px-3 text-xs" /></div>
                                 <div className="filter-item"><label className="modern-label">นัดหมายสัมภาษณ์</label><select value={filters.intSchedule} onChange={e => setFilters({...filters, intSchedule: e.target.value})} className="modern-input py-2 px-3 text-xs"><option value="">ทั้งหมด</option><option value="scheduled">นัดหมายแล้ว</option><option value="unscheduled">ไม่ได้นัดหมาย</option></select></div>
@@ -2462,7 +2471,6 @@
                                                             <span className={`badge ${item.status === 'No Dup' ? 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/20' : item.status === 'Dup' ? 'bg-rose-50 text-rose-600 ring-1 ring-rose-500/20' : 'bg-slate-100 text-slate-500 border border-slate-200'}`}>
                                                                 {item.status}
                                                             </span>
-                                                            {item.status === 'Dup' && item.dupReason && <div className="text-[10px] text-rose-500 mt-1 max-w-[180px] mx-auto">{item.dupReason}</div>}
                                                         </td>
                                                     </tr>
                                                 ))}
@@ -2594,9 +2602,9 @@
                                                                             <select value={editFormData.prescreenStatus || 'Wait Prescreen'} onChange={(e) => setEditFormData({...editFormData, prescreenStatus: e.target.value})} className="admin-edit text-[11px] w-1/2">
                                                                                 <option value="Wait Prescreen">Wait Prescreen</option><option value="No Dup">No Dup</option><option value="Dup">Dup</option>
                                                                             </select>
-                                                                            <select value={editFormData.aiSummary || 'รอผล'} onChange={(e) => setEditFormData({...editFormData, aiSummary: e.target.value})} className="admin-edit text-[11px] w-1/2">
+                                                                            {AI_PRESCREEN_ENABLED && (<select value={editFormData.aiSummary || 'รอผล'} onChange={(e) => setEditFormData({...editFormData, aiSummary: e.target.value})} className="admin-edit text-[11px] w-1/2">
                                                                                 <option value="รอผล">รอผล AI</option><option value="ผ่าน">ผ่าน AI</option><option value="ไม่ผ่าน">ไม่ผ่าน AI</option>
-                                                                            </select>
+                                                                            </select>)}
                                                                         </div>
                                                                     </div>
                                                                 ) : (
@@ -2605,7 +2613,9 @@
                                                                             <span className={`badge ${item.prescreenStatus === 'No Dup' ? 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/20' : item.prescreenStatus === 'Dup' ? 'bg-rose-50 text-rose-600 ring-1 ring-rose-500/20' : 'bg-slate-100 text-slate-500 border border-slate-200'}`}>
                                                                                 {item.prescreenStatus}
                                                                             </span>
-                                                                            {item.aiSummary === 'รอผล' ? (
+                                                                            {(!AI_PRESCREEN_ENABLED && (!item.aiSummary || item.aiSummary === 'รอผล')) ? (
+                                                                                item.resumeLink ? <span className="badge bg-amber-50 text-amber-600 ring-1 ring-amber-500/20">รอ HR ตรวจ CV</span> : null
+                                                                            ) : item.aiSummary === 'รอผล' ? (
                                                                                 <span className="badge bg-slate-100 text-slate-500 ring-1 ring-slate-400/20">รอ AI</span>
                                                                             ) : item.aiSummary === 'ผ่าน' ? (
                                                                                 <button onClick={() => item.aiDetail && setAiModal({ summary: item.aiDetail, name: item.firstName ? `${item.firstName} ${item.lastName}` : item.name })} className={`badge flex items-center gap-1 bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/20 ${item.aiDetail ? 'cursor-pointer hover:scale-105 transition-transform' : ''}`}>
@@ -2683,7 +2693,7 @@
                                                                         {editFormData.interviewMode === 'Onsite' && (
                                                                             <input type="text" value={editFormData.interviewPlace || ''} onChange={e => setEditFormData({...editFormData, interviewPlace: e.target.value})} placeholder="สถานที่สัมภาษณ์ เช่น สาขา..." className="admin-edit text-[11px] w-full" />
                                                                         )}
-                                                                        {(editFormData.aiSummary === 'ผ่าน' && editFormData.interviewDate) && (
+                                                                        {(isCvPassed(editFormData) && editFormData.interviewDate) && (
                                                                             <React.Fragment>
                                                                                 <select value={editFormData.interviewStatus || 'รอผล'} onChange={e => setEditFormData({...editFormData, interviewStatus: e.target.value})} className="admin-edit text-[11px] w-full">
                                                                                     <option value="รอผล">ผลการสัมภาษณ์: รอผล</option><option value="ผ่าน">ผลการสัมภาษณ์: ผ่าน</option><option value="ไม่ผ่าน">ผลการสัมภาษณ์: ไม่ผ่าน</option><option value="ไม่เข้าสัมภาษณ์">ผลการสัมภาษณ์: ไม่เข้าสัมภาษณ์</option><option value="อื่นๆ">ผลการสัมภาษณ์: อื่นๆ</option>
@@ -2717,7 +2727,7 @@
                                                                             </div>
                                                                         )}
                                                                         
-                                                                        {(item.aiSummary === 'ผ่าน' && item.interviewDate) && (
+                                                                        {(isCvPassed(item) && item.interviewDate) && (
                                                                             <React.Fragment>
                                                                                 <span className={`badge ${getInterviewStatusClass(item.interviewStatus || 'รอผล')}`}>{item.interviewStatus || 'รอผล'}</span>
                                                                                 {item.interviewComment && (

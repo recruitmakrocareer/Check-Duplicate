@@ -2,8 +2,11 @@
 
 ## 2026-12-11 (รอบ 3)
 
-- **เช็คซ้ำบอกเหตุผล:** `handleBulkCheck` เก็บ `dupReason` (อีเมล/เบอร์/ชื่อซ้ำในระบบ, อีเมลซ้ำใน Gmail, ซ้ำในฐานข้อมูลเดิม) แสดงใต้ป้าย Dup ในตารางร่าง — เกณฑ์ตัดสิน Dup/No Dup ไม่เปลี่ยน
-- **HR เห็นเฉพาะผู้สมัครที่ AI Prescreen = "ผ่าน"** (ตรงกับจังหวะที่อีเมลแจ้ง HR ถูกส่ง)
+- **ปิดโหมด AI Prescreen ชั่วคราว:** ค่าคงที่ `AI_PRESCREEN_ENABLED = false` (เปิดกลับได้ด้วย `true`) — เช็คแค่ Dup / No Dup แล้ว **HR ตรวจ CV เอง** ไม่แสดงเหตุผลที่ซ้ำ
+  - `isCvPassed(c)` = ผู้สมัครที่ส่งต่อ HR: โหมดปิด AI = `prescreenStatus === 'No Dup'` และมี `resumeLink`; โหมดเปิด AI = `aiSummary === 'ผ่าน'` — ใช้กับมุมมอง HR, ฟอร์มผลสัมภาษณ์, นับวัน, CSV
+  - อัปโหลด CV (No Dup, ครั้งแรก) → ไม่เรียก OpenAI, บันทึก `cvUploadedAt` และส่งอีเมลแจ้ง HR ทันที (`mode: 'cv'`) — ต้อง **Deploy Apps Script ใหม่** เพื่อให้ข้อความอีเมลไม่พูดถึง AI
+  - ซ่อน: ตัวกรอง PRESCREEN, การ์ด "ผ่าน AI Prescreen", dropdown AI ของ Admin; แสดงป้าย "รอ HR ตรวจ CV" แทน
+- **HR เห็นเฉพาะผู้สมัครที่ `isCvPassed`**
 - **นำเข้า CSV:** แปลงวันที่ `dd/mm/yyyy` เป็น `yyyy-mm-dd` ตอนนำเข้า
 - งานค้าง: ย้าย Firestore rules/ล็อกอินเป็น Firebase Auth จริง, ย้าย OpenAI key ออกจาก Firestore, ย้ายแมป HR→สาขาไปอ่านจากชีตแทนค่าคงที่
 
