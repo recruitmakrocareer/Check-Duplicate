@@ -561,6 +561,7 @@
                         if (!hrStores.includes(storeCode)) return false;
                     } else if (currentUserAgency !== 'Admin' && item.agency !== currentUserAgency) return false;
                     if (currentUserAgency !== 'Admin' && (item.createdAt || 0) < ARCHIVE_CUTOFF) return false;
+                    if (currentUserAgency === 'HR' && item.aiSummary !== 'ผ่าน') return false;
                     const fullName = normalize((item.firstName || '') + (item.lastName || '') + (item.name || ''));
                     const matchName = fullName.includes(normalize(filters.name));
                     const matchSubDate = !filters.subDate || item.submissionDate === filters.subDate;
@@ -683,20 +684,15 @@
                     const inputTel = item.tel.replace(/\D/g, '');
                     const inputNameNormalized = normalize(item.firstName + item.lastName);
 
-                    const isDupCloud = cloudCandidates.some(c => {
-                        const dbEmail = (c.email || '').toLowerCase().trim();
-                        const dbTel = (c.tel || '').replace(/\D/g, '');
-                        const dbNameNormalized = normalize((c.firstName||'') + (c.lastName||'') + (c.name||''));
-                        return (inputEmail && dbEmail === inputEmail) || (inputTel && dbTel === inputTel) || (inputNameNormalized === dbNameNormalized);
-                    });
+                    const reasons = [];
+                    if (cloudCandidates.some(c => inputEmail && (c.email || '').toLowerCase().trim() === inputEmail)) reasons.push('อีเมลซ้ำในระบบ');
+                    if (cloudCandidates.some(c => inputTel && (c.tel || '').replace(/\D/g, '') === inputTel)) reasons.push('เบอร์โทรซ้ำในระบบ');
+                    if (inputNameNormalized && cloudCandidates.some(c => normalize((c.firstName||'') + (c.lastName||'') + (c.name||'')) === inputNameNormalized)) reasons.push('ชื่อ-นามสกุลซ้ำในระบบ');
+                    if (inputEmail && gmailDb.some(e => e.toLowerCase().trim() === inputEmail)) reasons.push('อีเมลซ้ำในฐาน Gmail');
+                    if (externalDataDb.some(d => (inputEmail && d.email === inputEmail) || (inputNameNormalized && inputNameNormalized === d.name))) reasons.push('ซ้ำในฐานข้อมูลเดิม');
 
-                    const isDupGmail = gmailDb.some(e => e.toLowerCase().trim() === inputEmail);
-                    const isDupData = externalDataDb.some(d => {
-                        return (inputEmail && d.email === inputEmail) || (inputNameNormalized === d.name);
-                    });
-
-                    let status = (isDupCloud || isDupGmail || isDupData) ? 'Dup' : 'No Dup';
-                    return { ...item, status };
+                    const status = reasons.length > 0 ? 'Dup' : 'No Dup';
+                    return { ...item, status, dupReason: reasons.join(', ') };
                 });
                 setDraftList(updated); setIsChecked(true);
             };
@@ -1054,7 +1050,7 @@
                             const promises = data.map(row => {
                                 const cleanTel = (row['เบอร์โทร'] || '').replace(/\D/g, ''); 
                                 return window.FB.methods.addDoc(window.FB.methods.collection(window.FB.db, 'candidates'), {
-                                    submissionDate: row['วันที่ส่ง'] || new Date().toISOString().split('T')[0],
+                                    submissionDate: (() => { const v = String(row['วันที่ส่ง'] || '').trim(); const m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : (v || new Date().toISOString().split('T')[0]); })(),
                                     agency: row['Agency'] || 'Unknown',
                                     firstName: row['ชื่อ'] || '',
                                     lastName: row['นามสกุล'] || '',
@@ -2466,6 +2462,7 @@
                                                             <span className={`badge ${item.status === 'No Dup' ? 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/20' : item.status === 'Dup' ? 'bg-rose-50 text-rose-600 ring-1 ring-rose-500/20' : 'bg-slate-100 text-slate-500 border border-slate-200'}`}>
                                                                 {item.status}
                                                             </span>
+                                                            {item.status === 'Dup' && item.dupReason && <div className="text-[10px] text-rose-500 mt-1 max-w-[180px] mx-auto">{item.dupReason}</div>}
                                                         </td>
                                                     </tr>
                                                 ))}
