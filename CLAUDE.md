@@ -1,5 +1,12 @@
 # Candidate Checker — บันทึกการพัฒนา
 
+## 2026-12-11
+
+### เปิดใช้งานเฉพาะ Manpower + ตั้งรหัสผ่าน
+
+- หน้า Login รับเฉพาะ `manpower@agency.com` (Manpower) และ `admin@company.com` (Admin) — Agency อื่น (Me Talent, PRTR, Talentvis, Techgrid) เข้าสู่ระบบไม่ได้
+- เพิ่มช่องรหัสผ่าน: Manpower ต้องกรอก `MP` (ตรวจฝั่งหน้าเว็บ — repo เป็น public จึงไม่ใช่ความปลอดภัยจริง) ส่วน Admin เหมือนเดิม
+
 ## 2026-06-12
 
 ### Feature: ระบุรูปแบบสัมภาษณ์ Online/Onsite ในหน้านัดหมายสัมภาษณ์
