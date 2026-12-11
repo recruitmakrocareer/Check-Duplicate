@@ -2858,7 +2858,18 @@
                 </div>
             );
         };
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+        // พักเว็บชั่วคราว: เปลี่ยนเป็น false เพื่อเปิดใช้งานตามปกติ (หน้า App ไม่ถูกโหลด จึงไม่มีการล็อกอิน/อ่านข้อมูล และลิงก์ ?schedule= / ?interview= จะเห็นหน้านี้ด้วย)
+        const SITE_PAUSED = true;
+        const MaintenancePage = () => (
+            <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-slate-100 to-slate-200">
+                <div className="bg-white p-10 rounded-[2.5rem] w-full max-w-sm text-center shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] border border-slate-50">
+                    <div className="w-16 h-16 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-3xl">🛠</div>
+                    <h1 className="text-xl font-black mb-2 text-slate-800">ระบบปิดปรับปรุงชั่วคราว</h1>
+                    <p className="text-slate-400 font-medium text-sm">ขออภัยในความไม่สะดวก กรุณากลับมาใช้งานใหม่ภายหลัง</p>
+                </div>
+            </div>
+        );
+        ReactDOM.createRoot(document.getElementById('root')).render(SITE_PAUSED ? <MaintenancePage /> : <App />);
     </script>
 </body>
 </html>
